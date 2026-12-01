@@ -472,7 +472,7 @@ JSON formában:
 
 A JSON-formátum akkor lehet hasznos, ha egy másik program vagy generátor állítja elő a Terraform-konfigurációt. Kézzel írt konfigurációhoz általában a natív HCL olvashatóbb.
 
-A JSON-változatnak saját szabályai vannak. A JSON-stringek alapértelmezés szerint literális értékek, és nem minden helyen ugyanúgy értelmeződnek, mint a natív HCL string template-jei. A JSON-konfiguráció teljes szabályrendszerét ezért ne próbáld a natív HCL szintaxisból automatikusan kikövetkeztetni.
+A JSON-változatnak saját szabályai vannak. Az olyan argumentumoknál, amelyek kifejezést fogadnak, a JSON-stringet a Terraform string template-ként értelmezi; más, speciális szabályú argumentumoknál – például a variable blokk default vagy description argumentumánál – a string literális érték marad. Ezért a JSON-konfigurációban mindig az adott blokk és argumentum dokumentált leképezését kell követni.
 
 ## 4.12. Gyakori szintaktikai hibák
 
