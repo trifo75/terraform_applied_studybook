@@ -356,7 +356,7 @@ Az erőforrás részletesebb adatainak megjelenítése:
 terraform state show local_file.greeting
 ~~~
 
-A state parancsok a Terraform nyilvántartását mutatják, nem helyettesítik a fájl tényleges meglétének ellenőrzését. A state érzékeny értékeket is tartalmazhat; ne oszd meg nyilvánosan.
+A state parancsok a Terraform nyilvántartását mutatják, nem helyettesítik a fájl tényleges meglétének ellenőrzését.
 
 ## 3.5. Mit jelent a state ebben a folyamatban?
 
