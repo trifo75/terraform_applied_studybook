@@ -42,7 +42,7 @@ A Terraform natív konfigurációs fájljainak kiterjesztése **.tf**. A JSON-al
 
 A fájlkiterjesztés jelzi, hogy a Terraform milyen célra olvassa be a fájlt. Egy .tfvars fájlban például változóértékeket adsz meg, nem új resource blokkokat deklarálsz.
 
-Egy Terraform-modul egy könyvtár közvetlen konfigurációs fájljaiból áll. Az alkönyvtárak nem olvadnak automatikusan a szülőmodulba: külön modulnak számítanak. A modul közvetlen .tf fájljait a Terraform egyetlen konfigurációként dolgozza fel, ezért a fájlok neve és sorrendje nem ad végrehajtási sorrendet.
+A Terraform egy könyvtárat tekint modulnak. A modulhoz csak az adott könyvtárban közvetlenül található .tf fájlok tartoznak. Az alkönyvtárak tartalmát a Terraform nem olvassa be a szülőmodul részeként; egy alkönyvtárban lévő konfiguráció külön modult alkot. A modul közvetlen .tf fájljait a Terraform együtt, egyetlen konfigurációként dolgozza fel, ezért a fájlok neve és sorrendje nem határozza meg a végrehajtás sorrendjét.
 
 A konfigurációs fájlokat UTF-8 kódolással készítsd. Az LF sortörés az ajánlott, de a Terraform a Windows-féle CRLF sortörést is elfogadja.
 
@@ -65,7 +65,7 @@ filename = "greeting.txt"
 
 Az egyenlőségjel bal oldalán az argumentum neve, jobb oldalán egy kifejezés áll. Az, hogy egy adott blokkban milyen argumentumok használhatók, a blokk típusától függ. A provider resource sémája meghatározza, hogy az adott resource milyen argumentumokat fogad el, milyen típusban és melyek kötelezők.
 
-Ne keverd össze a konfigurációs **argumentumot** az erőforrás **attribútumával**. Az argumentumot a konfigurációban adod meg; az attribútumot a Terraform vagy a provider az erőforrásról szolgáltatja, és gyakran kifejezésben hivatkozol rá.
+Az **argumentum** a resource konfigurációjának bemenete: ezt te adod meg, például a fájl nevét vagy tartalmát. Az **attribútum** ezzel szemben a resource-hoz tartozó érték, amelyet a Terraform vagy a provider tesz elérhetővé. Ilyen attribútumra más konfigurációs kifejezésekben hivatkozhatsz.
 
 ~~~hcl
 resource "local_file" "note" {
@@ -78,7 +78,7 @@ output "file_id" {
 }
 ~~~
 
-A filename és a content a resource konfigurációjának argumentumai. A local_file.note.id a resource által szolgáltatott attribútumra mutató hivatkozás.
+A `filename` és a `content` a `local_file` resource konfigurációjában megadott argumentumok: ezekkel adod meg, milyen fájl jöjjön létre és mi legyen a tartalma. A `local_file.note.id` ezzel szemben a resource által szolgáltatott `id` attribútumra hivatkozik.
 
 ### 4.3.2. Blokk
 
@@ -270,13 +270,13 @@ A stringek speciális karaktereket és escape-szekvenciákat is tartalmazhatnak:
 
 | Szekvencia | Jelentés |
 |---|---|
-| \n | Új sor |
-| \r | Kocsi vissza |
-| \t | Tabulátor |
-| \" | Dupla idézőjel a stringen belül |
-| \\ | Egyetlen literális backslash |
-| \uNNNN | Unicode-karakter négy hexadecimális számjeggyel |
-| \UNNNNNNNN | Unicode-karakter nyolc hexadecimális számjeggyel |
+| `\n` | Új sor |
+| `\r` | Kocsi vissza |
+| `\t` | Tabulátor |
+| `\"` | Dupla idézőjel a stringen belül |
+| `\\` | Egyetlen literális backslash |
+| `\uNNNN` | Unicode-karakter négy hexadecimális számjeggyel |
+| `\UNNNNNNNN` | Unicode-karakter nyolc hexadecimális számjeggyel |
 
 Példa:
 
