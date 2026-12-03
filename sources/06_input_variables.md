@@ -584,7 +584,7 @@ A modul változóit a ténylegesen módosuló döntések alapján tervezd meg:
 
 ## 6.10. Gyakorlófeladatok és teljes megoldások
 
-A feladatok provider nélküli Terraform-konfigurációkkal dolgoznak. Nem hoznak létre felhőerőforrást. A parancsok a változók értékadását, validációját és a konfiguráció ellenőrzését mutatják be.
+A feladatok provider nélküli Terraform-konfigurációkkal dolgoznak. Nem hoznak létre felhőerőforrást. A parancsok a változók értékadását, validációját és a konfiguráció ellenőrzését mutatják be. Ha új munkakönyvtárban dolgozol, az első tervkészítés előtt egyszer futtasd a `terraform init -backend=false` parancsot. A későbbi feladatok ugyanebben a könyvtárban ezt az inicializált környezetet feltételezik.
 
 ### 1. feladat – Kötelező és alapértékes változó
 
