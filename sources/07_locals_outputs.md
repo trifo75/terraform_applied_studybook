@@ -290,7 +290,7 @@ A legfontosabb argumentumok:
 | `sensitive` | Érzékenynek jelöli az outputot | Nem |
 | `depends_on` | Kifejezett függőséget ad meg | Nem |
 | `precondition` | Az output értékére vonatkozó előfeltételt ellenőriz | Nem |
-| `postcondition` | Az output értékére vonatkozó utófeltételt ellenőriz | Nem |
+
 | `ephemeral` | Meghatározott feltételekkel kihagyja az outputot a state- és plan-fájlból | Nem, Terraform 1.10-től |
 
 A fejezet a leggyakrabban használt argumentumokra összpontosít. A verziófüggő lehetőségeket külön jelöljük.
@@ -573,7 +573,7 @@ Ez csak szemléltető példa: a `null_resource` használatához megfelelő provi
 
 ### 7.10.2. precondition és postcondition
 
-Az output blokkban `precondition` és `postcondition` ellenőrzéseket is megadhatsz. Ezekkel a kimenethez kapcsolódó feltételeket vizsgálhatod:
+Az output blokkban `precondition` ellenőrzést adhatsz meg. Ezzel az output kiszámítása előtt ellenőrizheted a szükséges feltételt:
 
 ```hcl
 output "service_port" {
@@ -586,7 +586,7 @@ output "service_port" {
 }
 ```
 
-A `precondition` azt ellenőrzi, hogy teljesülnek-e az output értékének kiértékeléséhez szükséges feltételek. A `postcondition` az output kiértékelt értékére vonatkozó feltételt ellenőrzi. Egyszerű bemeneti szabályoknál a változó `validation` blokkja általában egyértelműbb; outputfeltételt akkor használj, ha a szabály kifejezetten a közzétett eredményhez tartozik.
+A `precondition` azt ellenőrzi, hogy teljesülnek-e az output értékének kiértékeléséhez szükséges feltételek. Egyszerű bemeneti szabályoknál a változó `validation` blokkja általában egyértelműbb; output-előfeltételt akkor használj, ha a szabály kifejezetten a közzétett eredmény előállításához kapcsolódik.
 
 ## 7.11. Locals és Outputs összehasonlítása
 
