@@ -11,3 +11,6 @@ Természetellenes magyar fordítás helyett maradjon az angol szakkifejezés rö
 
 ## 2026-11-24 – Könyvszerkezet és verziózás
 A jóváhagyott kiinduló szerkezet 7 rész, 22 fejezet, 10 függelék. A könyv SemVer szerint verziózandó; a projektfolyamat-dokumentáció önmagában nem feltétlenül változtatja a könyv verzióját.
+
+## 2026-12-05 – Magyaros és határozott szakmai megfogalmazás
+A Terraform Applied fejezeteiben természetes, magyaros mondatszerkezetet használunk; kerüljük a szó szerinti, idegenszerű fordulatokat és az erőltetett magyar szakkifejezéseket. Ha egy technikai működés egyértelmű, kijelentő módban és határozottan írjuk le; indokolatlan feltételes megfogalmazást nem használunk. Verziófüggő viselkedésnél a pontos minimális verziót és a korábbi verziók korlátozását is megadjuk. A szabály a 6. fejezet felhasználói átolvasása és javításai alapján került rögzítésre.
