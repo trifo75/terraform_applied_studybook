@@ -942,10 +942,6 @@ A locals blokk állítsa elő a `name_prefix` értéket, valamint a `common_tags
 A `main.tf`:
 
 ```hcl
-terraform {
-  required_version = ">= 1.10.0, < 2.0.0"
-}
-
 variable "project_name" {
   description = "A projekt neve."
   type        = string
