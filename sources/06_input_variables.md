@@ -20,7 +20,7 @@ A fejezet végére képes leszel:
 
 ## 6.1. Mi az input variable?
 
-Az input variable a modul kívülről megadható bemeneti értéke. A változó deklarációja leírja, hogy milyen adatot vár a modul, a változó használata pedig a konfiguráció különböző részein történhet.
+A bemeneti változó (input variable) olyan érték, amelyet a modul használója adhat meg. A változó deklarációja határozza meg, milyen típusú adatot vár a modul. A konfigurációban a változóra hivatkozva használhatod fel ezt az értéket.
 
 Egy modulon belül a változó értékére a `var.` előtaggal hivatkozunk:
 
@@ -37,13 +37,13 @@ output "selected_environment" {
 
 A `variable "environment"` blokk deklarálja a változót. A `var.environment` kifejezés a változó aktuális értékére hivatkozik. A változó neve a modulon belül egyedi kell legyen.
 
-A bemeneti változó a modul használati felületének (module interface) része. A jól megtervezett változók egyértelművé teszik, hogy mi módosítható a konfigurációban, és milyen értékeket vár a modul. Nem érdemes azonban minden rögzített értékből változót készíteni. Olyan beállítást célszerű kitenni változóként, amelynek értéke különböző futtatások, környezetek vagy modulhasználók között várhatóan eltér.
+A bemeneti változók a modul külső felületének (module interface) részei. Segítségükkel a modul használója anélkül módosíthatja a konfiguráció beállításait, hogy a modul HCL-fájljait át kellene írnia. Nem szükséges azonban minden rögzített értékből változót készíteni. Azokat a beállításokat érdemes változóként megadni, amelyek értéke a különböző futtatások, környezetek vagy felhasználók esetén eltérhet.
 
 ### Root module és child module
 
-A root module az a modul, amelynek könyvtárából a Terraform CLI-parancsokat futtatod. A root module változóinak értékét megadhatod például parancssori kapcsolóval, környezeti változóval vagy tfvars fájllal.
+A root module az a modul, amelynek könyvtárában a Terraform CLI-parancsokat futtatod. A benne deklarált változók értékét például parancssori kapcsolóval, környezeti változóval vagy tfvars fájlból adhatod meg.
 
-A child module egy másik modulból, `module` blokkon keresztül kerül felhasználásra. A child module bemeneti változóinak értékét a hívó modul a `module` blokk argumentumaival adja át:
+A child module-t egy másik modul a `module` blokkal hívja meg. A hívó modul ebben a blokkban adja át a child module bemeneti változóinak értékét:
 
 ```hcl
 module "application" {
@@ -54,7 +54,7 @@ module "application" {
 }
 ```
 
-A fenti példában a `name` és az `environment` argumentum a child module azonos nevű bemeneti változójának ad értéket. A child module változóit nem a root module `-var` kapcsolójával állítod közvetlenül: a root module saját változóin keresztül, a `module` blokkban adod tovább az értékeket.
+A példában a `name` és az `environment` argumentum a child module azonos nevű bemeneti változójának ad értéket. A child module változóit nem állíthatod be közvetlenül a root module `-var` kapcsolójával. Ehelyett a root module saját változóinak értékét a `module` blokk argumentumaiban adod tovább.
 
 ## 6.2. A variable blokk felépítése
 
@@ -221,7 +221,7 @@ terraform plan -var-file="environments/dev.tfvars"
 terraform plan -var-file="environments/prod.tfvars"
 ```
 
-A fájlok tartalmazhatnak nem titkos konfigurációs értékeket. Titkos adatot csak megfelelően védett tárolási és hozzáférési megoldással kezelj; a titkokat tartalmazó fájlokat ne commitold nyilvános vagy jogosulatlanok számára elérhető repositoryba.
+A tfvars fájlokban tárolhatók a nem titkos konfigurációs értékek. A titkos adatokat viszont mindig biztonságos, megfelelő hozzáférés-védelemmel ellátott helyen tárold. Titkokat tartalmazó fájlt ne tölts fel nyilvános vagy illetéktelenek által is elérhető Git-tárolóba.
 
 ### 6.3.3. Automatikusan betöltött tfvars fájlok
 
@@ -279,7 +279,7 @@ terraform plan
 
 Az összetett típusok környezeti változóként történő átadása nehezebben olvasható és shellfüggő lehet. Egyszerű string, number és bool bemeneteknél kényelmes, összetett adatokhoz általában a tfvars fájl áttekinthetőbb.
 
-A környezeti változó csak abban a folyamatkörnyezetben érhető el, amelyben beállítottad, illetve annak gyermekfolyamataiban. A beállítás módja shellenként és CI-rendszerenként eltérhet.
+A környezeti változó csak abban a környezetben érhető el, amelyben beállítottad, valamint az onnan elindított programok számára. A beállítás módja shellenként és CI-rendszerenként eltérhet.
 
 ## 6.4. Az értékforrások precedenciája
 
@@ -390,7 +390,7 @@ A feltétel a megadott tartományon kívüli értékeket elutasítja. Ha egész 
 
 ### 6.5.4. Formátum ellenőrzése regex és can segítségével
 
-A `regex` függvény reguláris kifejezést illeszt egy szövegre. Ha nincs találat, hibát adhat. Validációs feltételben ezért hasznos lehet a `can` függvény, amely azt ellenőrzi, hogy a kifejezés hibamentesen kiértékelhető-e.
+A `regex` függvény reguláris kifejezést illeszt egy szövegre. Ha nincs illeszkedés, a függvény hibát ad. Ezért használjuk validációs feltételekben a `can` függvénnyel együtt: a `can` azt ellenőrzi, hogy a `regex` kifejezés hibamentesen kiértékelhető-e.
 
 ```hcl
 variable "project_code" {
@@ -430,7 +430,7 @@ variable "service_name" {
 
 A validációs feltételek a típuskorlátozást egészítik ki, nem helyettesítik azt. A típus a szerkezetet, a validáció a megengedett értéktartományt vagy formátumot ellenőrzi.
 
-**Verziómegjegyzés:** a változóvalidációk más konfigurációs értékekre történő hivatkozási lehetősége a Terraform-verziók között fejlődött. Ebben a fejezetben a példák minden esetben a saját változójukra hivatkoznak, így nem építenek erre a verziófüggő lehetőségre.
+**Verziómegjegyzés:** Terraform 1.9.0-tól a `validation` blokk feltételében a vizsgált változón kívül más konfigurációs értékekre is hivatkozhatsz. Ilyen például egy másik bemeneti változó, egy `locals` érték vagy egy data source értéke. A Terraform 1.9.0 előtti verziókban a validációs feltétel csak az éppen vizsgált változóra hivatkozhatott. A fejezet példái a saját változójukat ellenőrzik, ezért régebbi Terraform-verziókkal is használhatók.
 
 ## 6.6. Érzékeny változók: sensitive
 
@@ -457,7 +457,7 @@ A jelölés önmagában:
 - nem védi meg a titkot, ha azt a konfiguráció más módon kiírja vagy továbbítja;
 - nem helyettesíti a megfelelő secret management megoldást.
 
-A state és a plan érzékeny adatokat tartalmazhat. Ezért a backend hozzáférését, a titkosítást, a jogosultságokat, a CI/CD naplókat és a fájlok tárolását is védeni kell.
+A state és a plan érzékeny adatokat tartalmazhat. Ezért gondoskodni kell a backend megfelelő hozzáférés-védelméről, az adatok titkosításáról, a jogosultságok szabályozásáról, valamint a CI/CD naplók és a mentett fájlok biztonságos kezeléséről.
 
 A `sensitive` jelölés a megjelenítést szabályozza, nem az érték minden lehetséges tárolási és hozzáférési útját.
 
