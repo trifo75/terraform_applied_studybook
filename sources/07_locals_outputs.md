@@ -571,7 +571,7 @@ output "application_status" {
 
 Ez csak szemléltető példa: a `null_resource` használatához megfelelő provider szükséges. A `depends_on` nem helyettesíti a valódi adatkapcsolatot. Ha az outputnak egy resource konkrét attribútumára van szüksége, közvetlenül arra az attribútumra hivatkozz.
 
-### 7.10.2. precondition és postcondition
+### 7.10.2. precondition
 
 Az output blokkban `precondition` ellenőrzést adhatsz meg. Ezzel az output kiszámítása előtt ellenőrizheted a szükséges feltételt:
 
