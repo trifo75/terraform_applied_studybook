@@ -58,6 +58,8 @@ Nem érdemes minden egyszerű értéket localba tenni. A túl sok, egymásra ép
 
 ## 7.2. A locals blokk szintaxisa
 
+A `locals` blokkban nem deklarálsz külön típust a local value-khoz. A Terraform a hozzárendelt kifejezés kiértékelésekor meghatározza az eredmény típusát. Ez eltér az input variable-öktől, amelyeknél a `type` argumentummal megadhatod az elvárt típuskorlátozást. A local value típusa a későbbi felhasználáskor is számít: a Terraform ellenőrzi, hogy az érték megfelel-e az adott helyen elvárt típusnak.
+
 A `locals` blokkban egy vagy több név–kifejezés hozzárendelést adhatsz meg:
 
 ```hcl
@@ -186,7 +188,7 @@ output "resource_names" {
 }
 ```
 
-A `name_prefix` egyszer állítja össze a projekt és a környezet nevét. A többi local erre épül, ezért a névképzés szabályát egyetlen helyen kell módosítani. A példa csak stringeket számít ki; önmagában nem hoz létre bucketet vagy más infrastruktúrát.
+A `name_prefix` egyszer állítja össze a projekt és a környezet nevét. A többi local erre épül, ezért a névképzés szabályát egyetlen helyen kell módosítani. A példa csak string kifejezéseket értékel ki; önmagában nem hoz létre bucketet vagy más infrastruktúrát.
 
 ### 7.3.2. Közös címkék összeállítása
 
@@ -290,7 +292,6 @@ A legfontosabb argumentumok:
 | `sensitive` | Érzékenynek jelöli az outputot | Nem |
 | `depends_on` | Kifejezett függőséget ad meg | Nem |
 | `precondition` | Az output értékére vonatkozó előfeltételt ellenőriz | Nem |
-
 | `ephemeral` | Meghatározott feltételekkel kihagyja az outputot a state- és plan-fájlból | Nem, Terraform 1.10-től |
 
 A fejezet a leggyakrabban használt argumentumokra összpontosít. A verziófüggő lehetőségeket külön jelöljük.
