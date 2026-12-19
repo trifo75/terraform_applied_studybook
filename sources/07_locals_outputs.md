@@ -22,7 +22,7 @@ A fejezet végére képes leszel:
 
 A local value (helyi érték) egy Terraform-kifejezés névvel ellátott eredménye. A `locals` blokkban definiálod, majd a modulon belül a `local.<név>` alakban hivatkozol rá.
 
-A local value nem bemeneti változó. A modul használója nem ad neki közvetlenül értéket a `-var` kapcsolóval vagy tfvars fájlban. A Terraform a konfigurációban megadott kifejezésből számítja ki.
+A `locals` belső, konfiguráción belüli értékek definiálására és újrafelhasználására szolgál. A local value nem bemeneti paraméter: a modul használója nem ad neki közvetlenül értéket a `-var` kapcsolóval vagy tfvars fájlban. A Terraform a konfigurációban megadott kifejezésből számítja ki. A local value önmagában nem kerül külön bejegyzésként a state-be. Ha azonban egy resource attribútumának vagy egy root module outputnak az értékét határozza meg, az így felhasznált eredmény megjelenhet a state-ben az adott resource vagy output részeként.
 
 Például:
 
@@ -242,7 +242,9 @@ A `tags` argumentum nem Terraform Core-nyelvi elem, hanem az adott resource prov
 
 ## 7.4. Mi az output?
 
-Az output (kimenet) egy modul által közzétett érték. A modul szerzője az `output` blokkal határozza meg, mely értékek legyenek elérhetők a modulon kívül.
+Az output (kimenet) egy modul által közzétett érték. A modul szerzője az `output` blokkal határozza meg, mely értékek legyenek elérhetők a modulon kívül. Az output tehát a modul kimeneti felületének része, nem pedig egy resource attribútumának másik neve.
+
+Az output értékét bármely érvényes Terraform-kifejezés meghatározhatja: származhat például input variable-ből, local value-ból vagy resource attribútumából. A resource attribútum az adott resource-hoz tartozó adat; az output ezzel szemben ezt vagy más értéket névvel ellátva teszi közzé a modul használója számára. Egy output ezért akár több értékből összeállított object vagy más összetett érték is lehet.
 
 Az outputnak több szerepe van:
 - a root module értékeit a Terraform CLI segítségével le lehet kérdezni;
@@ -342,7 +344,7 @@ Az output jelentése attól is függ, hogy root module-ban vagy child module-ban
 
 ### 7.6.1. Root module output
 
-A root module outputjai a Terraform CLI számára hozzáférhetők. Sikeres `terraform apply` után a Terraform az értékeket a state-ben tárolja, és a CLI-n keresztül lekérdezheted őket.
+A root module outputjai a Terraform CLI számára hozzáférhetők. Sikeres `terraform apply` után a Terraform az aktuális root module outputértékeket a state-ben tárolja, és a CLI-n keresztül lekérdezheted őket. A child module outputjai ezzel szemben a hívó modul kifejezéseiben használhatók fel; önálló, futások között megőrzött state-outputként nem tárolódnak. Ha a root module egy child module outputját továbbadja egy saját outputban, akkor a továbbadott érték root module outputként már bekerül a state-be.
 
 ```hcl
 locals {
@@ -589,20 +591,23 @@ output "service_port" {
 
 A `precondition` azt ellenőrzi, hogy teljesülnek-e az output értékének kiértékeléséhez szükséges feltételek. Egyszerű bemeneti szabályoknál a változó `validation` blokkja általában egyértelműbb; output-előfeltételt akkor használj, ha a szabály kifejezetten a közzétett eredmény előállításához kapcsolódik.
 
-## 7.11. Locals és Outputs összehasonlítása
+## 7.11. A variable, locals, resource és output összehasonlítása
 
-A két elem különböző feladatot lát el:
+A négy elem különböző szerepet tölt be a Terraform-konfigurációban. A különbség megértéséhez érdemes együtt áttekinteni, honnan származik az értékük, mire használjuk őket, és hogyan kapcsolódnak a state-hez.
 
-| Szempont | Local value | Output |
-|---|---|---|
-| Definíció | `locals` blokk | `output` blokk |
-| Hivatkozás | `local.<név>` | Child module esetén `module.<név>.<output>`; root esetén CLI |
-| Fő cél | Belső értékek újrafelhasználása | Érték közzététele a modulon kívül |
-| Hatókör | Csak az adott modul | Root CLI, illetve child module hívója |
-| Közvetlen értékadás a modul használójától | Nem | Nem |
-| Létrehoz infrastruktúrát? | Nem | Nem |
+| Elem | Szerepe | Az érték eredete | State-ben való megjelenése |
+|---|---|---|---|
+| `variable` | A modul bemeneti paramétere | Külső értékforrás, vagy a `default` argumentum | A deklaráció és a változó önmagában nem state-objektum. Az érték sem kerül be automatikusan; a belőle származó, state-ben tárolt resource-attribútum vagy root output jelenhet meg a state-ben, ha a konfiguráció felhasználja. |
+| `locals` | Belső, konfiguráción belüli érték definiálása és újrafelhasználása | Terraform-kifejezés kiértékelésének eredménye | A local value önmagában nem kerül a state-be. A belőle származó resource-attribútum vagy root output viszont tárolódhat. |
+| `resource` | Egy kezelt objektum életciklusának kezelése | A konfiguráció argumentumai és a provider által szolgáltatott attribútumok | A resource-példány és a Terraform működéséhez szükséges attribútumai a state részei. |
+| `output` | A modul által közzétett kimeneti érték | Bármely érvényes Terraform-kifejezés, például variable, local vagy resource attribútum | A root module outputértékei a state-ben tárolódnak. A child module outputjai a hívó modulban használhatók fel, de önálló, tartós outputként nem tárolódnak. Az ephemeral output kivétel. |
 
-A local value a modul belső megvalósításának része. Az output ezzel szemben a modul használati felületének része: azt határozza meg, milyen eredményeket tesz elérhetővé a modul.
+A táblázatból két fontos következtetés adódik:
+
+- A `variable` és a `locals` nem erőforrások, ezért nincs saját resource-példányuk a state-ben. Attól, hogy egy kifejezés ezekre hivatkozik, maga a változó vagy local még nem válik külön state-objektummá.
+- Az `output` nem a resource attribútumának másik neve. A resource attribútum az erőforrás adata; az output egy modul által közzétett, névvel ellátott érték, amely akár egy resource attribútumából is származhat.
+
+A `sensitive` jelölés nem akadályozza meg az érték state-be kerülését. Az `ephemeral` megfelelő használata viszont lehetővé teszi, hogy az arra jogosult értékek kimaradjanak a state- és plan-fájlokból.
 
 Ne hozz létre outputot minden localhoz. Csak azokat az értékeket tedd közzé, amelyekre a modul használójának ténylegesen szüksége van. Ugyanígy ne használj localt pusztán azért, hogy egy egyszer használt, magától értetődő kifejezést külön névvel láss el.
 
