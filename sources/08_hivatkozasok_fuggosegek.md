@@ -41,9 +41,7 @@ A `terraform_data` akkor különösen hasznos, ha egy külső parancsot vagy mű
 
 A `local-exec` provisioner a Terraformot futtató gépen hajt végre parancsot; a `remote-exec` távoli gépen futtat parancsokat, a `file` provisioner pedig fájlokat másol távoli gépre. A provisionerek használata kerülendő, ha a feladat provider-erőforrással, cloud-init megoldással vagy más deklaratív eszközzel megoldható, mert a Terraform nem tudja teljes körűen követni a külső parancs által végrehajtott változásokat.
 
-A következő példában a `terraform_data` egy másik resource kimenetére hivatkozik:
-
-Például:
+A következő példa megmutatja, hogyan hoz létre egy resource-hivatkozás implicit függőséget:
 
 ```hcl
 resource "terraform_data" "configuration" {
