@@ -8,7 +8,34 @@ A fejezet végére érteni fogod, hogyan hivatkozhatsz a Terraform-konfiguráci�
 
 A példák a Terraform 1.4.0 vagy újabb verziójában beépített `terraform_data` resource típust használják. Ehhez nem kell külső provider, és nem hoz létre felhőinfrastruktúrát. A `terraform_data` a Terraform saját, beépített providerén keresztül érhető el. A provider által biztosított resource-ok és data source-ok konkrét argumentumai ettől eltérhetnek.
 
-## 8.1. Mit jelent a hivatkozás a Terraformban?
+### 8.1.1. Mi az a terraform_data?
+
+A `terraform_data` a Terraform 1.4.0-tól elérhető, beépített resource-típusa. A Terraform saját, `terraform.io/builtin/terraform` forráscímű providerén keresztül biztosítja, ezért a használatához nem kell külön providert telepíteni vagy konfigurálni.
+
+A `terraform_data` a szokásos resource-életciklust követi, de önmagában nem hoz létre és nem módosít külső infrastruktúrát. Olyan értékeket kezelhetünk vele resource-ként, amelyeknek saját state-bejegyzésre, függőségi kapcsolatra vagy életciklusra van szükségük. Arra is használható, hogy provisionert kapcsoljunk egy Terraform által kezelt életciklushoz, ha nincs olyan másik resource, amelyhez természetesen hozzárendelhetnénk a műveletet.
+
+A legegyszerűbb példa:
+
+```hcl
+resource "terraform_data" "configuration" {
+  input = {
+    application = "catalog"
+    environment = "test"
+  }
+}
+```
+
+A `terraform_data.configuration` valódi Terraform-resource-példányként jelenik meg a state-ben. Az `input` argumentumban megadott érték a resource `output` attribútumán keresztül érhető el. Ez nem jelenti azt, hogy a `terraform_data` általános helyettesítője lenne a provider-specifikus resource-oknak: nem hoz létre például virtuális gépet, hálózatot vagy adatbázist.
+
+### 8.1.2. Mi az a provisioner, és hogyan kapcsolódik a terraform_data resource-hoz?
+
+A `provisioner` egy resource blokkon belül megadott művelet, amelyet a Terraform az adott resource létrehozásához vagy törléséhez kapcsolódóan hajt végre. A provisioner nem önálló konfigurációs blokk, és nem kizárólag a `terraform_data` sajátossága: más resource blokkokban is használható.
+
+A `terraform_data` akkor különösen hasznos, ha egy külső parancsot vagy műveletet szeretnél a Terraform erőforrás-életciklusához kötni, de nincs olyan tényleges infrastruktúra-resource, amelyhez a provisionert célszerű lenne elhelyezni.
+
+A `local-exec` provisioner a Terraformot futtató gépen hajt végre parancsot; a `remote-exec` távoli gépen futtat parancsokat, a `file` provisioner pedig fájlokat másol távoli gépre. A provisionerek használata kerülendő, ha a feladat provider-erőforrással, cloud-init megoldással vagy más deklaratív eszközzel megoldható, mert a Terraform nem tudja teljes körűen követni a külső parancs által végrehajtott változásokat.
+
+A következő példában a `terraform_data` egy másik resource kimenetére hivatkozik:
 
 A Terraform-konfiguráció különböző elemei értékeket adnak át egymásnak. Egy resource például felhasználhatja egy másik resource azonosítóját, egy output közzétehet egy local value-t, egy module pedig átadhat egy bemeneti értéket a child module-nak.
 
@@ -29,7 +56,7 @@ resource "terraform_data" "deployment" {
 }
 ```
 
-A `terraform_data.deployment` a `terraform_data.configuration.output` értékét használja. A Terraform ezért felismeri, hogy a konfigurációs resource-nak a deployment resource előtt kell rendelkezésre állnia.
+A `terraform_data.deployment` a `terraform_data.configuration.output` értékét használja. A Terraform ezért felismeri, hogy a konfigurációs resource-nak a deployment resource előtt kell rendelkezésre állnia. A példa azt is mutatja, hogy a `terraform_data` értékeket kezelő resource-ként kapcsolódik a függőségi gráfhoz, noha nem hoz létre külső infrastruktúrát.
 
 A függőség iránya mindig az értéket **felhasználó** elemtől az értéket **előállító** elem felé mutat a hivatkozásban, a végrehajtási sorrend viszont az előállítótól a felhasználó felé halad. A fenti példában tehát előbb a `configuration`, utána a `deployment` készül el.
 
