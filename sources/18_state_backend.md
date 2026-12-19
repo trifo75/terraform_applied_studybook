@@ -8,7 +8,11 @@ A fejezet végére értsd a fogalmak szerepét, ismerd fel a kapcsolódó HCL mi
 
 ## Elméleti háttér
 
-A Terraform state a konfigurációban deklarált resource-példányokat (kezelt infrastruktúra-objektumokat) a valós infrastruktúra objektumaihoz rendeli. Emellett metaadatokat és attribútumértékeket tárol, amelyek szükségesek a következő terv elkészítéséhez. A state nem egyszerű gyorsítótár: a Terraform működésének központi eleme.
+A Terraform state a konfigurációban deklarált resource-példányokat a valós infrastruktúra-objektumokhoz rendeli. Emellett metaadatokat és attribútumértékeket tárol, amelyek szükségesek a következő terv elkészítéséhez. A state nem egyszerű gyorsítótár: a Terraform működésének központi eleme.
+
+A state tartalmának megértéséhez különítsd el a konfigurációs elemek szerepét. A `resource` példányok és a Terraform által nyilvántartott attribútumaik a state részei. A root module `output` értékeit a Terraform szintén eltárolja, hogy a `terraform output` paranccsal később lekérdezhetők legyenek. A child module outputjai a hívó modulon belüli értékátadásra szolgálnak, nem önálló, futások között megőrzött output-bejegyzések.
+
+A `variable` deklarációja és a `locals` által definiált local value önmagában nem state-objektum. A változó vagy local értéke sem kerül automatikusan a state-be pusztán azért, mert létezik a konfigurációban. Ha az érték egy state-ben tárolt resource attribútumát vagy root outputot határoz meg, az eredmény megjelenik az adott state-bejegyzésben. Az `ephemeral` értékek megfelelő használat mellett kimaradnak a state-ből és a mentett plan fájlból. A `sensitive` jelölés ezzel szemben csak az érték megjelenítését korlátozza; a state-ben tárolást nem akadályozza meg.
 
 A helyi backend fájlban tárolja a state-et, ami tanulásra megfelelő, csapatmunkára viszont kockázatos. A remote backend (távoli backend) központi tárolást és több esetben state lockingot (a state párhuzamos módosításának zárolását) biztosít. A lock megakadályozza, hogy két párhuzamos művelet egyszerre módosítsa ugyanazt a state-et. A konkrét locking támogatás backendfüggő.
 
