@@ -20,7 +20,11 @@ A fejezet végére képes leszel:
 
 ## 6.1. Mi az input variable?
 
-A bemeneti változó (input variable) olyan érték, amelyet a modul használója adhat meg. A változó deklarációja határozza meg, milyen típusú adatot vár a modul. A konfigurációban a változóra hivatkozva használhatod fel ezt az értéket.
+A bemeneti változó (input variable) a modul paramétere: olyan értéket képvisel, amelyet a modul használója adhat meg. A változó deklarációja meghatározza, milyen típusú adatot vár a modul, a konfigurációban pedig a `var.` előtaggal hivatkozhatsz az aktuális értékére.
+
+A root module változója több külső forrásból is kaphat értéket, például a `-var` vagy `-var-file` parancssori kapcsolóval, `TF_VAR_` kezdetű környezeti változóból, illetve automatikusan betöltött vagy külön megadott tfvars fájlból. Ha egyik forrás sem ad értéket, a `default` argumentumban megadott alapérték lép érvénybe. Ha nincs alapérték és más forrás sem szolgáltat értéket, a változó kötelező bemenet.
+
+A `variable` deklarációja önmagában nem hoz létre erőforrást vagy önálló state-objektumot. A változó értéke sem kerül automatikusan a state-be pusztán attól, hogy deklaráltad vagy megadtad. Ha a konfiguráció az értéket egy state-ben tárolt elem, például egy resource attribútumának vagy egy root module outputnak a meghatározására használja, a felhasznált érték vagy az abból számított eredmény megjelenhet a state-ben. Ezért a változóba adott érzékeny értékek kezelésénél a state védelmére is figyelni kell.
 
 Egy modulon belül a változó értékére a `var.` előtaggal hivatkozunk:
 
