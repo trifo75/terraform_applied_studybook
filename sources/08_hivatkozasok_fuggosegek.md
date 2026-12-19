@@ -8,6 +8,12 @@ A fejezet végére érteni fogod, hogyan hivatkozhatsz a Terraform-konfiguráci�
 
 A példák a Terraform 1.4.0 vagy újabb verziójában beépített `terraform_data` resource típust használják. Ehhez nem kell külső provider, és nem hoz létre felhőinfrastruktúrát. A `terraform_data` a Terraform saját, beépített providerén keresztül érhető el. A provider által biztosított resource-ok és data source-ok konkrét argumentumai ettől eltérhetnek.
 
+## 8.1. Mit jelent a hivatkozás a Terraformban?
+
+A Terraform-konfiguráció különböző elemei értékeket adnak át egymásnak. Egy resource például felhasználhatja egy másik resource azonosítóját, egy output közzétehet egy local value-t, egy module pedig átadhat egy bemeneti értéket a child module-nak.
+
+Ezeket a kapcsolatokat **hivatkozásokkal** (references) fejezed ki. A hivatkozás nem pusztán egy érték beolvasása: amikor egy konfigurációs elem egy másik resource vagy module értékére hivatkozik, a Terraform ebből a két elem közötti függőségre is következtet.
+
 ### 8.1.1. Mi az a terraform_data?
 
 A `terraform_data` a Terraform 1.4.0-tól elérhető, beépített resource-típusa. A Terraform saját, `terraform.io/builtin/terraform` forráscímű providerén keresztül biztosítja, ezért a használatához nem kell külön providert telepíteni vagy konfigurálni.
@@ -36,10 +42,6 @@ A `terraform_data` akkor különösen hasznos, ha egy külső parancsot vagy mű
 A `local-exec` provisioner a Terraformot futtató gépen hajt végre parancsot; a `remote-exec` távoli gépen futtat parancsokat, a `file` provisioner pedig fájlokat másol távoli gépre. A provisionerek használata kerülendő, ha a feladat provider-erőforrással, cloud-init megoldással vagy más deklaratív eszközzel megoldható, mert a Terraform nem tudja teljes körűen követni a külső parancs által végrehajtott változásokat.
 
 A következő példában a `terraform_data` egy másik resource kimenetére hivatkozik:
-
-A Terraform-konfiguráció különböző elemei értékeket adnak át egymásnak. Egy resource például felhasználhatja egy másik resource azonosítóját, egy output közzétehet egy local value-t, egy module pedig átadhat egy bemeneti értéket a child module-nak.
-
-Ezeket a kapcsolatokat **hivatkozásokkal** (references) fejezed ki. A hivatkozás nem pusztán egy érték beolvasása: amikor egy konfigurációs elem egy másik resource vagy module értékére hivatkozik, a Terraform ebből a két elem közötti függőségre is következtet.
 
 Például:
 
