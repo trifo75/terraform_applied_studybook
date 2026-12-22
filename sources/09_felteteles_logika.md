@@ -79,7 +79,7 @@ A logikai operátorok logikai értékeket kapcsolnak össze vagy fordítanak meg
 | Operátor | Jelentés | Eredmény |
 |---|---|---|
 | `&&` | ÉS (AND) | Akkor `true`, ha mindkét feltétel igaz |
-| `||` | VAGY (OR) | Akkor `true`, ha legalább az egyik feltétel igaz |
+| \`\|\|\` | VAGY (OR) | Akkor `true`, ha legalább az egyik feltétel igaz |
 | `!` | NEM (NOT) | Megfordítja a logikai értéket |
 
 ### 9.3.1. ÉS – `&&`
@@ -403,7 +403,7 @@ Ne hozz létre local értéket minden egyszerű összehasonlításhoz. Akkor ér
 |---|---|---|
 | A feltétel nem logikai értéket ad | A feltételes kifejezés első része nem `bool` | Használj összehasonlítást vagy logikai kifejezést |
 | A feltételes kifejezés két ága eltérő típusú | A Terraform nem tud egyértelmű eredménytípust meghatározni | Adj kompatibilis típusú értékeket, szükség esetén használj explicit konverziót |
-| `&&` helyett `||` szerepel | A feltétel logikája nem a kívánt üzleti szabályt fejezi ki | Írd le külön a feltételeket, és ellenőrizd az igaz/hamis eseteket |
+| `&&` helyett \|\| szerepel | A feltétel logikája nem a kívánt üzleti szabályt fejezi ki | Írd le külön a feltételeket, és ellenőrizd az igaz/hamis eseteket |
 | Zárójelek nélkül félreérthető az összetett feltétel | Az operátorok prioritása eltérő | Használj zárójeleket és több soros formázást |
 | `count = 0` mellett a konfiguráció a `[0]` példányra hivatkozik | Nem létezik ilyen példány | Védd a hivatkozást feltételes kifejezéssel, vagy kezeld a példánygyűjteményt megfelelően |
 | A `count` értéke apply közben válna ismertté | A Terraformnak a tervezéskor kell ismernie a példányszámot | A `count` értékét ismert bemenetekből számítsd ki |
