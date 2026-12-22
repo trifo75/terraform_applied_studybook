@@ -79,7 +79,7 @@ A logikai operátorok logikai értékeket kapcsolnak össze vagy fordítanak meg
 | Operátor | Jelentés | Eredmény |
 |---|---|---|
 | `&&` | ÉS (AND) | Akkor `true`, ha mindkét feltétel igaz |
-| \`\|\|\` | VAGY (OR) | Akkor `true`, ha legalább az egyik feltétel igaz |
+| \|\| | VAGY (OR) | Akkor `true`, ha legalább az egyik feltétel igaz |
 | `!` | NEM (NOT) | Megfordítja a logikai értéket |
 
 ### 9.3.1. ÉS – `&&`
