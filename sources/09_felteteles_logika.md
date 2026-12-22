@@ -34,6 +34,8 @@ A Terraformban a feltételes logika két fő feladatra használható:
 
 Az első feladatra a feltételes kifejezés szolgál. A másodikhoz gyakran a `count` meta-argumentumot használjuk.
 
+A `count` meta-argumentummal nemcsak feltételesen hozhatunk létre egy erőforrást, hanem több példányt is kezelhetünk. A többpéldányos használatot, a `count.index` működését és a `for_each`-szel való összehasonlítást a következő, 10. fejezet mutatja be részletesen.
+
 ## 9.2. Összehasonlító operátorok
 
 Az összehasonlító operátorok két értéket hasonlítanak össze, és logikai (`bool`) eredményt adnak.
