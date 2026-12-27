@@ -307,7 +307,7 @@ A splat szintaxis listák és tuple-ök esetén használható. Mapekhez és öss
 
 ## 10.4. count – számozott példányok
 
-A `count` meta-argumentum egy resource vagy module blokkból meghatározott számú példányt hoz létre. A `count.index` az aktuális példány nulláról induló indexét adja.
+A `count` meta-argumentum egy resource, data source vagy module blokkból meghatározott számú példányt hoz létre. A `count.index` az aktuális példány nulláról induló indexét adja.
 
 ```hcl
 resource "terraform_data" "worker" {
@@ -379,7 +379,7 @@ Ha `count` szerepel a blokkban, a példányra indexszel hivatkozol. A `[0]` csak
 
 ## 10.5. for_each – példányok kulcs alapján
 
-A `for_each` egy map minden kulcsához vagy egy string set minden eleméhez külön példányt hoz létre. A map különösen hasznos, ha az egyes példányok eltérő beállításokat kapnak.
+A `for_each` egy map minden kulcsához vagy egy string set minden eleméhez külön példányt hoz létre. Resource, data source és module blokkon is használható. A map különösen hasznos, ha az egyes példányok eltérő beállításokat kapnak.
 
 ```hcl
 variable "services" {
@@ -641,7 +641,7 @@ data "aws_ami" "selected" {
 
 A `dynamic "filter"` blokk a map minden eleméhez egy `filter` nested blockot állít elő. Az `ami_filter.key` adja meg a szűrő nevét, az `ami_filter.value.values` pedig a hozzá tartozó értékeket.
 
-A példa az AWS provider és AWS API-hozzáférés használatát igényli. A tényleges futtatáshoz AWS provider-konfiguráció és hitelesítő adatok szükségesek. A `filter` blokk pontos argumentumait az AWS provider `aws_ami` data source dokumentációja határozza meg.
+A példa a HashiCorp AWS provider 6.x verziócsaládját használja; ez a provider a Terraform Core-tól külön verziózódik. Az AWS API-lekérdezéshez AWS provider-konfiguráció és hitelesítő adatok szükségesek. A `filter` blokk pontos argumentumait az AWS provider `aws_ami` data source dokumentációja határozza meg.
 
 ### 10.6.2. Mikor nem használható dynamic blokk?
 
