@@ -379,7 +379,7 @@ Ha `count` szerepel a blokkban, a példányra indexszel hivatkozol. A `[0]` csak
 
 ## 10.5. for_each – példányok kulcs alapján
 
-A `for_each` egy map minden kulcsához vagy egy string set minden eleméhez külön példányt hoz létre. Resource, data source és module blokkon is használható. A map különösen hasznos, ha az egyes példányok eltérő beállításokat kapnak.
+A `for_each` egy map minden kulcsához vagy egy string set minden eleméhez külön példányt hoz létre. Resource, data source és module blokkon is használható. Resource, data source és module blokkon is használható. A map különösen hasznos, ha az egyes példányok eltérő beállításokat kapnak.
 
 ```hcl
 variable "services" {
@@ -600,7 +600,8 @@ Az alábbi példa az AWS provider `aws_ami` data source-ának ismétlődő `filt
 terraform {
   required_providers {
     aws = {
-      source = "hashicorp/aws"
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
   }
 }
