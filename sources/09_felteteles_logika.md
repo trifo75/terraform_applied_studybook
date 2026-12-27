@@ -81,7 +81,7 @@ A logikai operátorok logikai értékeket kapcsolnak össze vagy fordítanak meg
 | Operátor | Jelentés | Eredmény |
 |---|---|---|
 | `&&` | ÉS (AND) | Akkor `true`, ha mindkét feltétel igaz |
-| \|\| | VAGY (OR) | Akkor `true`, ha legalább az egyik feltétel igaz |
+| `\|\|` | VAGY (OR) | Akkor `true`, ha legalább az egyik feltétel igaz |
 | `!` | NEM (NOT) | Megfordítja a logikai értéket |
 
 ### 9.3.1. ÉS – `&&`
@@ -308,7 +308,7 @@ A `count` egy nemnegatív egész számot vár:
 - `1`: egy példány jön létre;
 - `2` vagy nagyobb érték: több példány jön létre.
 
-Ha egy resource-t csak egy feltétel teljesülésekor szeretnél létrehozni, a `count` értékét állítsd a feltételes kifejezéssel `1)-re vagy `0)-ra.
+Ha egy resource-t csak egy feltétel teljesülésekor szeretnél létrehozni, a `count` értékét a feltételes kifejezéssel `1`-re vagy `0`-ra állítsd.
 
 ```hcl
 variable "create_audit_record" {
@@ -332,7 +332,7 @@ A `terraform_data` ebben a példában csak a Terraform state-ben nyilvántartott
 
 ### 9.6.1. Hivatkozás a count-tal létrehozott resource-ra
 
-Ha egy resource blokkban `count` szerepel, a resource hivatkozása példányok gyűjteményét jelenti. Az egyes példányokra indexszel hivatkozol:
+A `count`-tal létrehozott példányok címének indexelését a 8.3.1. pont mutatta be. Opcionális resource esetén különösen fontos, hogy csak létező példányra hivatkozz. A nulladik példány címe például:
 
 ```hcl
 terraform_data.audit[0].output
